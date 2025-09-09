@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Futuristic Registration Form</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="form-container">
+    <form id="signupForm">
+      <h1 class="form-title">⚡ Registration Portal ⚡</h1>
+      <h2>Sign In</h2>
+
+      <!-- Full Name -->
+      <div class="input-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required/>
+        <span class="error-msg">Name is required</span>
+      </div>
+
+      <!-- Email -->
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required/>
+        <span class="error-msg">Only your official email is allowed</span>
+      </div>
+
+      <!-- Aadhaar -->
+      <div class="input-group">
+        <label for="aadhar">Aadhaar Number</label>
+        <input type="text" id="aadhar" maxlength="12" placeholder="12-digit Aadhaar" required/>
+        <span class="error-msg">Enter valid 12-digit Aadhaar</span>
+      </div>
+
+      <!-- Gender -->
+      <div class="input-group">
+        <label>Gender</label>
+        <select id="gender" required>
+          <option value="">-- Select Gender --</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <span class="error-msg">Please select gender</span>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("signupForm");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      // Name Validation
+      const name = document.getElementById("name");
+      if(name.value.trim() === "") { showError(name); valid = false; } else hideError(name);
+
+      // Email Validation → only specific email allowed
+      const email = document.getElementById("email");
+      const allowedEmail = "thamilavan661@gmail.com";
+      if(email.value.trim() !== allowedEmail) {
+        showError(email);
+        valid = false;
+      } else {
+        hideError(email);
+      }
+
+      // Aadhaar Validation
+      const aadhar = document.getElementById("aadhar");
+      if(!/^\d{12}$/.test(aadhar.value.trim())) { showError(aadhar); valid = false; } else hideError(aadhar);
+
+      // Gender Validation
+      const gender = document.getElementById("gender");
+      if(gender.value === "") { showError(gender); valid = false; } else hideError(gender);
+
+      // Redirect if valid
+      if(valid){
+        window.location.href = "thankyou.html";
+      }
+    });
+
+    function showError(element){
+      element.classList.add("invalid");
+      element.nextElementSibling.style.display = "block";
+    }
+
+    function hideError(element){
+      element.classList.remove("invalid");
+      element.nextElementSibling.style.display = "none";
+    }
+  </script>
+</body>
+</html>
+<style>/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: url("image.jpg") no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(0,4,40,0.3), rgba(0,78,146,0.3), rgba(0,4,40,0.3));
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+  z-index: 1;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,51,51,0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: particleMove 20s linear infinite;
+  z-index: 2;
+}
+
+/* Form Container */
+.form-container {
+  width: 400px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 1.5s ease-in-out;
+  position: relative;
+  z-index: 3;
+}
+
+/* Title */
+.form-title {
+  text-align: center;
+  color: #ff3333;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px #ff0000, 0 0 25px #ff3333;
+}
+
+h2 {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 25px;
+}
+
+/* Input Groups */
+.input-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+label {
+  display: block;
+  color: #ffcccc;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #444;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: #ff3333;
+  box-shadow: 0 0 10px #ff0000;
+}
+
+/* Invalid Highlight */
+.invalid {
+  border-color: #ff0000 !important;
+  background: rgba(255, 0, 0, 0.1);
+}
+
+.error-msg {
+  display: none;
+  font-size: 12px;
+  color: #ff5555;
+  margin-top: 4px;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #ff3333, #ff0000);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #ff0000, #990000);
+  box-shadow: 0 0 20px #ff3333;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes particleMove {
+  0% { transform: translateY(0px) translateX(0px); }
+  100% { transform: translateY(-100px) translateX(50px); }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .form-container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .form-title {
+    font-size: 22px;
+  }
+}
+</style>

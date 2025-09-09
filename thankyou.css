@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: white;
+  overflow: hidden;
+}
+
+.thankyou-container {
+  text-align: center;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.thankyou-text {
+  font-size: 40px;
+  color: #ff3333;
+  text-shadow: 0 0 15px #ff0000, 0 0 30px #ff3333;
+  animation: glow 2s infinite alternate;
+  margin-bottom: 20px;
+}
+
+.thankyou-img {
+  width: 300px;
+  border-radius: 15px;
+  animation: zoomIn 2s ease-in-out;
+  box-shadow: 0 0 25px rgba(255,0,0,0.7);
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff3333; }
+  to { text-shadow: 0 0 30px #ff0000, 0 0 60px #ff3333; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
